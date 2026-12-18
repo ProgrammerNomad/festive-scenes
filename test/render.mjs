@@ -43,3 +43,32 @@ const preview = (props) =>
 assert.equal(preview({ enabled: false, demo: true }), "");
 assert.ok(!preview({}).includes("<select"));
 assert.equal(preview({ demo: true }).match(/<option /g).length, 67);
+
+// An unknown scene ID is a hard error while developing, but decorative artwork
+// must never take down a production page.
+const bad = { scene: "not-a-real-scene" };
+
+const originalEnv = process.env.NODE_ENV;
+const warn = console.warn;
+const warnings = [];
+try {
+  process.env.NODE_ENV = "development";
+  for (const Component of [FestivalFooter, FestivalEffects, FestivalScenes]) {
+    assert.throws(() => render(createElement(Component, bad)), RangeError);
+  }
+  console.warn = (message) => warnings.push(message);
+  process.env.NODE_ENV = "production";
+  for (const Component of [FestivalFooter, FestivalEffects, FestivalScenes]) {
+    assert.equal(render(createElement(Component, bad)), "");
+  }
+  assert.equal(preview({ ...bad, demo: true }), "");
+} finally {
+  if (originalEnv === undefined) delete process.env.NODE_ENV;
+  else process.env.NODE_ENV = originalEnv;
+  console.warn = warn;
+}
+assert.equal(warnings.length, 1, "warns once per unknown scene");
+assert.match(warnings[0], /not-a-real-scene/);
+console.log(
+  "unknown scenes throw in development and render nothing in production",
+);

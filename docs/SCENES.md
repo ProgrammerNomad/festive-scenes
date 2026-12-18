@@ -1,6 +1,6 @@
 # Scene catalog
 
-Use these IDs in FestivalScenes or mountFestiveScenes. Set demo to true to browse all 65 scenes. See the [framework examples](FRAMEWORKS.md) and [controls](USAGE.md).
+Use these IDs in FestivalScenes or mountFestiveScenes. Choosing an ID directly works without panchanga. Set demo to true to browse all 65 scenes. See the [framework examples](FRAMEWORKS.md) and [controls](USAGE.md).
 
 ## Seasons
 

@@ -1,6 +1,5 @@
 import { render } from "preact";
 import { FestivalScenes } from "./index.jsx";
-import { resolveScene } from "./calendar.mjs";
 export function mountFestiveScenes(element, options) {
   if (element?.nodeType !== 1)
     throw new TypeError("Provide a dedicated DOM element");
@@ -9,7 +8,7 @@ export function mountFestiveScenes(element, options) {
   function update(patch) {
     if (disposed) throw new Error("Scene has been destroyed");
     const next = { ...current, ...patch };
-    resolveScene(next.scene);
+    // Let FestivalScenes handle invalid IDs, including recovery on the next update.
     render(<FestivalScenes {...next} />, element);
     current = next;
   }

@@ -52,6 +52,11 @@ for (const name of ["vue", "nuxt", "angular", "svelte", "kit"]) {
     const scene = (id) => page.locator('[data-scene="' + id + '"]');
     const particles = page.locator("[data-reactions] i");
     await picker.waitFor();
+    await patch({ scene: "invalid-scene" });
+    await picker.waitFor({ state: "detached" });
+    assert.equal(await page.locator("[data-scene],canvas").count(), 0);
+    await patch({ scene: "diwali" });
+    await picker.waitFor();
     for (const dark of [false, true]) {
       await patch({ dark });
       const ids = await picker

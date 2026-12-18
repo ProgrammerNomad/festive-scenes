@@ -5,7 +5,7 @@ export type SceneProps = {
   interactive?: boolean;
   dark?: boolean;
 };
-export function FestivalFooter(props: SceneProps): ReactElement;
+export function FestivalFooter(props: SceneProps): ReactElement | null;
 export function FestivalEffects(props: SceneProps): ReactElement | null;
 
 import type { SceneOptions } from "./browser.js";

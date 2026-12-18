@@ -17,6 +17,10 @@ Add an animated festival landscape to your website. Choose a scene yourself or u
 npm install @nomadprogrammer/festive-scenes
 ~~~
 
+The package ships ES modules. Use the React entry with React 18.2 or 19, or use the standalone browser entry with any DOM-based framework.
+
+**Upgrading to 0.2.1** — If your app imports `@nomadprogrammer/festive-scenes/india`, add `panchanga` directly with `npm install panchanga@^0.3.0`. Fixed scenes and the browser entry need no calendar dependency.
+
 ## React and Next.js
 
 Use React 18.2 or 19. Import the CSS once at the application root. In Next.js use `app/layout.tsx` or `pages/_app.tsx`.
@@ -59,6 +63,8 @@ widget.update({ scene: "holi" });
 | `pageEffects` | true | Full-page particles, snow, sleigh and fireworks |
 
 To show the picker only in development, pass `demo={import.meta.env.DEV}` in Vite or `demo={process.env.NODE_ENV === "development"}` in Next.js. Omit `demo` to keep controls hidden. Reduced motion disables animation and pointer reactions.
+
+Unknown scene IDs throw in React development builds. In production React and the browser module, an invalid ID clears the artwork. Pass a valid ID to restore it.
 
 ## Custom React layout
 
@@ -123,6 +129,12 @@ export function SiteFooter({ scene, dark }: { scene: Scene; dark: boolean }) {
 ```
 
 ## Choose today's scene
+
+The yearly calculator is the one feature with a dependency, so it ships as an optional peer. Install it only when you import `/india`.
+
+~~~sh
+npm install panchanga@^0.3.0
+~~~
 
 Run this in a server route or during static generation. Pass the resulting ID to both components. Cache the annual table by year.
 

@@ -1,6 +1,6 @@
 {
   "name": "@nomadprogrammer/festive-scenes",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Interactive festival footers and seasonal effects for React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit and plain JavaScript. Includes 65 scenes and an India calendar.",
   "license": "MIT",
@@ -60,7 +60,8 @@
     "./browser": {
       "types": "./dist/browser.d.ts",
       "import": "./dist/browser.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
     "build": "node build.mjs",
@@ -70,15 +71,14 @@
     "catalog": "node test/catalog.mjs",
     "test:browser": "npm run demo && node test/browser.mjs"
   },
-  "dependencies": {
-    "panchanga": "0.3.0"
-  },
   "peerDependencies": {
-    "react": "^18.2.0 || ^19.0.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "panchanga": "^0.3.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
     "esbuild": "^0.28.2",
+    "panchanga": "0.3.0",
     "preact": "^11.3.0",
     "prettier": "^3.5.3",
     "react": "^19.0.0",
@@ -95,6 +95,26 @@
   "peerDependenciesMeta": {
     "react": {
       "optional": true
+    },
+    "panchanga": {
+      "optional": true
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=18"
+  },
+  "typesVersions": {
+    "*": {
+      "calendar": [
+        "./dist/calendar.d.ts"
+      ],
+      "india": [
+        "./dist/india.d.ts"
+      ],
+      "browser": [
+        "./dist/browser.d.ts"
+      ]
     }
   }
 }

@@ -1,6 +1,6 @@
 # Integration guide
 
-## Settings in 0.2.0
+## Settings in 0.2.1
 
 [Framework examples](FRAMEWORKS.md) cover installation and cleanup. Both FestivalScenes and mountFestiveScenes accept the same six options. Set scene to a [catalog ID](SCENES.md). Set dark to match your background. The following example keeps the footer interactive while disabling the overlay.
 
@@ -28,6 +28,8 @@ Set `dark` from the same theme state that paints your footer. Keep the backgroun
 With reduced motion enabled, the footer stays still and the overlay stays unmounted. Related observances share some particles and landscape elements. The center illustration identifies the selected festival. Christmas and New Year share a winter village with different page effects.
 
 ## Next.js
+
+Install the optional calculator dependency for this example with `npm install panchanga@^0.3.0`. Applications that choose a fixed scene can skip it.
 
 For the Pages Router, import `@nomadprogrammer/festive-scenes/styles.css` in `pages/_app.js`. For the App Router, import it in `app/layout.jsx`. Calculate the ID on the server, and pass the string to your component. A minimal App Router page follows.
 
@@ -57,6 +59,6 @@ const ids = Object.keys({ ...festivals, ...seasons }) as Scene[];
 const options = ids.map(id => ({ id, label: resolveScene(id)[0] }));
 ```
 
-Use a picker value from this list. Unknown IDs throw a RangeError. Use `key={scene}` on either component if you want to restart its animation when switching scenes.
+Use a picker value from this list. The calendar helper `resolveScene` throws a RangeError for unknown IDs. React throws during development. In production React and the prebuilt browser module, an unknown ID renders nothing and logs a warning. Supply a valid ID to restore the scene. The TypeScript return type of `FestivalFooter` includes null. Use `key={scene}` on either component if you want to restart its animation when switching scenes.
 
 If a scene is blank, check the stylesheet import, the ID spelling and the height of the parent. If only motion is missing, check the operating system's motion preference and scroll the footer into view.

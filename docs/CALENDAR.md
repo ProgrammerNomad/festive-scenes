@@ -1,6 +1,8 @@
 # India calendar
 
-`@nomadprogrammer/festive-scenes/calendar` provides small, synchronous helpers. `@nomadprogrammer/festive-scenes/india` adds the yearly calculator. Keep the latter in Node.js or a build step to keep astronomical calculations off the browser's main thread.
+**Upgrading to 0.2.1** — Add `panchanga` to the application that imports `/india`, including Next.js projects with server-side calendar routes.
+
+`@nomadprogrammer/festive-scenes/calendar` provides small, synchronous helpers. `@nomadprogrammer/festive-scenes/india` adds the yearly calculator and needs the optional peer `panchanga` installed alongside it (`npm install panchanga@^0.3.0`). Keep the latter in Node.js or a build step to keep astronomical calculations off the browser's main thread.
 
 | Function | Result |
 | --- | --- |

@@ -1,16 +1,38 @@
 import Reactions from "./scenes/Reactions";
 import { useEffect, useState } from "react";
-import {
-  resolveScene,
-  isWinter,
-} from "@nomadprogrammer/festive-scenes/calendar";
+import { resolveScene, isWinter } from "./calendar.mjs";
 import Landscape from "./scenes/FestivalLandscape";
 import Village from "./scenes/WinterVillage";
 import Snow from "./scenes/ChristmasSnowfall";
 import Effects from "./scenes/FestivalEffects";
 
+// Decorative artwork must never take down the host application. An unknown
+// scene ID throws while developing and degrades to nothing in production.
+const warned = new Set();
+function isDev() {
+  try {
+    return process.env.NODE_ENV !== "production";
+  } catch {
+    return false;
+  }
+}
+function safeScene(scene) {
+  try {
+    return resolveScene(scene);
+  } catch (error) {
+    if (isDev()) throw error;
+    if (!warned.has(scene) && warned.size < 100) {
+      warned.add(scene);
+      console.warn("[festive-scenes] " + error.message + ". Nothing rendered.");
+    }
+    return null;
+  }
+}
+
 export function FestivalFooter({ scene, dark = false, interactive = true }) {
-  const [name, effect] = resolveScene(scene);
+  const resolved = safeScene(scene);
+  if (!resolved) return null;
+  const [name, effect] = resolved;
   return (
     <Reactions
       scene={scene}
@@ -28,7 +50,7 @@ export function FestivalFooter({ scene, dark = false, interactive = true }) {
 }
 
 export function FestivalEffects({ scene, dark = false, interactive = true }) {
-  const [, effect] = resolveScene(scene);
+  const resolved = safeScene(scene);
   const [animate, setAnimate] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,7 +59,8 @@ export function FestivalEffects({ scene, dark = false, interactive = true }) {
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  if (!animate) return null;
+  if (!animate || !resolved) return null;
+  const [, effect] = resolved;
   return (
     <>
       {isWinter(effect) && (
@@ -50,7 +73,7 @@ export function FestivalEffects({ scene, dark = false, interactive = true }) {
   );
 }
 
-import { festivals, seasons } from "@nomadprogrammer/festive-scenes/calendar";
+import { festivals, seasons } from "./calendar.mjs";
 import ui from "./Preview.module.css";
 const choices = Object.entries(festivals).sort((a, b) =>
   a[1][0].localeCompare(b[1][0], "en"),
@@ -179,7 +202,7 @@ export function FestivalScenes({
   interactive = true,
   pageEffects = true,
 }) {
-  if (!enabled) return null;
+  if (!enabled || !safeScene(scene)) return null;
   if (demo)
     return (
       <Demo

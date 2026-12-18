@@ -104,6 +104,22 @@ try {
     await picker.selectOption("diwali");
     await page.locator('[data-scene="diwali"]').waitFor();
     if (target.endsWith("/browser.html")) {
+      await page.evaluate(async () => {
+        const { mountFestiveScenes } = await import("/browser.js");
+        const el = document.createElement("div");
+        const instance = mountFestiveScenes(el, {
+          scene: "bad-id",
+          pageEffects: false,
+        });
+        if (el.childElementCount) throw Error("Invalid scene rendered");
+        instance.update({ scene: "onam" });
+        if (!el.querySelector('[data-scene="onam"]'))
+          throw Error("Recovery failed");
+        instance.update({ scene: "bad-id" });
+        if (el.childElementCount)
+          throw Error("Stale content after invalid update");
+        instance.destroy();
+      });
       await page.locator("#preview").click();
       await picker.waitFor({ state: "detached" });
       await page.locator('[data-scene="onam"]').waitFor();
