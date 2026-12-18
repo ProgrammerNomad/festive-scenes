@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import Sleigh from "./Sleigh";
 import styles from "./Festival.module.css";
 
-const palettes = {
+export const palettes = {
   spring: ["#ff7ca6", "#efa4ce", "#c68feb"],
   summer: ["#ffad21", "#ffdb77"],
   monsoon: ["#5ab9ec", "#518cd4"],

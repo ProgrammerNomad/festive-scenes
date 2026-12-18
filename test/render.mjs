@@ -1,6 +1,9 @@
 import { createElement } from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
-import { FestivalFooter, FestivalEffects } from "@nomadprogrammer/festive-scenes";
+import {
+  FestivalFooter,
+  FestivalEffects,
+} from "@nomadprogrammer/festive-scenes";
 import {
   festivals,
   seasons,
@@ -33,3 +36,10 @@ for (const date of Object.keys(calendar))
     date,
   );
 console.log(unique.size, "distinct festival scenes rendered in both themes");
+
+import { FestivalScenes } from "@nomadprogrammer/festive-scenes";
+const preview = (props) =>
+  render(createElement(FestivalScenes, { scene: "onam", ...props }));
+assert.equal(preview({ enabled: false, demo: true }), "");
+assert.ok(!preview({}).includes("<select"));
+assert.equal(preview({ demo: true }).match(/<option /g).length, 67);

@@ -1,6 +1,6 @@
 # Scene catalog
 
-Pass the ID to either React component. The gallery includes every entry.
+Use these IDs in FestivalScenes or mountFestiveScenes. Set demo to true to browse all 65 scenes. See the [framework examples](FRAMEWORKS.md) and [controls](USAGE.md).
 
 ## Seasons
 

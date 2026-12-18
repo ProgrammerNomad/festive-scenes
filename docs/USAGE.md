@@ -1,6 +1,20 @@
 # Integration guide
 
-## Components
+## Settings in 0.2.0
+
+[Framework examples](FRAMEWORKS.md) cover installation and cleanup. Both FestivalScenes and mountFestiveScenes accept the same six options. Set scene to a [catalog ID](SCENES.md). Set dark to match your background. The following example keeps the footer interactive while disabling the overlay.
+
+~~~jsx
+<FestivalScenes scene="holi" dark={false} enabled={true}
+  demo={false} interactive={true} pageEffects={false} />
+~~~
+
+- Set enabled to false to unmount the entire widget.
+- Enable demo to preview all scenes. Off hides the artwork while keeping the picker available. Default scene restores the supplied ID. Replay restarts the selected animation.
+- Set interactive to false to suppress pointer and tap reactions. Set pageEffects to false to remove the full-page overlay independently.
+- In the browser API, call `widget.update({ dark: true, demo: false })` to change just those settings. Call `widget.destroy()` once the host is removed.
+
+## Separate components
 
 Both components take a required `scene` ID and an optional boolean `dark` that defaults to false. Both are decorative. Keep meaningful festival announcements in your own text.
 

@@ -1,8 +1,8 @@
 {
   "name": "@nomadprogrammer/festive-scenes",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Animated React footers and page effects for 57 festivals and 8 seasonal scenes, with dark mode, TypeScript and an India festival calendar.",
+  "description": "Interactive festival footers and seasonal effects for React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit and plain JavaScript. Includes 65 scenes and an India calendar.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -24,14 +24,21 @@
     "christmas",
     "snowfall",
     "fireworks",
-    "reduced-motion"
+    "reduced-motion",
+    "vue",
+    "nuxt",
+    "angular",
+    "svelte",
+    "sveltekit",
+    "javascript"
   ],
   "files": [
     "dist",
     "docs/*.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
-    "examples/gallery.jsx"
+    "examples/gallery.jsx",
+    "examples/browser.html"
   ],
   "sideEffects": [
     "**/*.css"
@@ -49,6 +56,10 @@
     "./india": {
       "types": "./dist/india.d.ts",
       "import": "./dist/india.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "import": "./dist/browser.js"
     }
   },
   "scripts": {
@@ -56,7 +67,8 @@
     "test": "npm run build && node test/calendar.mjs && node test/render.mjs",
     "prepack": "npm run build",
     "demo": "npm run build && node examples/build.mjs",
-    "catalog": "node test/catalog.mjs"
+    "catalog": "node test/catalog.mjs",
+    "test:browser": "npm run demo && node test/browser.mjs"
   },
   "dependencies": {
     "panchanga": "0.3.0"
@@ -65,7 +77,9 @@
     "react": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "esbuild": "^0.28.2",
+    "preact": "^11.3.0",
     "prettier": "^3.5.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -77,5 +91,10 @@
   "homepage": "https://github.com/ProgrammerNomad/festive-scenes#readme",
   "bugs": {
     "url": "https://github.com/ProgrammerNomad/festive-scenes/issues"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

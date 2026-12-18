@@ -165,6 +165,7 @@ export default function ChristmasSnowfall({
   forceWhite = false,
   zIndex = 1200,
   persistState = true,
+  interactive = true,
 } = {}) {
   const canvasRef = useRef(null);
 
@@ -780,17 +781,20 @@ export default function ChristmasSnowfall({
     };
     visibility();
     document.addEventListener("visibilitychange", visibility);
-    window.addEventListener("pointerdown", press, { passive: true });
-    window.addEventListener("pointerup", release);
-    window.addEventListener("pointercancel", release);
-    window.addEventListener("touchend", clearPointer);
+    if (interactive) {
+      window.addEventListener("pointerdown", press, { passive: true });
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+      window.addEventListener("touchend", clearPointer);
+
+      window.addEventListener("pointermove", handlePointerMove, {
+        passive: true,
+      });
+      window.addEventListener("touchmove", handleTouchMove, { passive: true });
+      document.addEventListener("mouseleave", clearPointer);
+      window.addEventListener("blur", clearPointer);
+    }
     window.addEventListener("resize", setupViewport);
-    window.addEventListener("pointermove", handlePointerMove, {
-      passive: true,
-    });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
-    document.addEventListener("mouseleave", clearPointer);
-    window.addEventListener("blur", clearPointer);
 
     return () => {
       window.cancelAnimationFrame(animFrameId);
@@ -805,7 +809,7 @@ export default function ChristmasSnowfall({
       document.removeEventListener("mouseleave", clearPointer);
       window.removeEventListener("blur", clearPointer);
     };
-  }, [persistState, season]);
+  }, [persistState, season, interactive]);
 
   return (
     <div

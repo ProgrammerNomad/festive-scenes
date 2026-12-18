@@ -16,16 +16,16 @@
 .village[data-visible="false"] * {
   animation-play-state: paused !important;
 }
-.pine,
-.cabin {
+.village[data-interactive="true"] .pine,
+.village[data-interactive="true"] .cabin {
   cursor: pointer;
 }
 .glow {
   opacity: 0.38;
   transition: opacity 0.4s;
 }
-.cabin:hover .glow,
-.cabin:active .glow {
+.village[data-interactive="true"] .cabin:hover .glow,
+.village[data-interactive="true"] .cabin:active .glow {
   opacity: 1;
 }
 .smoke {

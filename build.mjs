@@ -14,7 +14,11 @@ for (const [name, path] of Object.entries({
     loader: { ".js": "jsx" },
     format: "esm",
     target: "es2020",
-    external: ["react", "panchanga", "@nomadprogrammer/festive-scenes/calendar"],
+    external: [
+      "react",
+      "panchanga",
+      "@nomadprogrammer/festive-scenes/calendar",
+    ],
     banner: name === "index" ? { js: '"use client";' } : {},
     minifyWhitespace: true,
     minifySyntax: true,
@@ -36,3 +40,22 @@ for (const [name, items] of Object.entries({
         .join("|") +
       ";\n",
   );
+
+await build({
+  entryPoints: ["src/browser.jsx"],
+  outfile: "dist/browser.js",
+  bundle: true,
+  format: "esm",
+  target: "es2020",
+  jsx: "automatic",
+  loader: { ".js": "jsx" },
+  alias: {
+    "react/jsx-runtime": "preact/jsx-runtime",
+    react: "preact/compat",
+    "@nomadprogrammer/festive-scenes/calendar": "./src/calendar.mjs",
+  },
+  minifySyntax: true,
+  minifyWhitespace: true,
+});
+await copyFile("src/browser.d.ts", "dist/browser.d.ts");
+await copyFile("node_modules/preact/LICENSE", "dist/PREACT-LICENSE.txt");

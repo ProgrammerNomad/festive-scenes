@@ -17,6 +17,19 @@ Use valid ISO date strings. The exported `calendar` includes fixed dates and rev
 
 The calculator uses New Delhi coordinates, Indian Standard Time, panchanga rules, calendar conversions through Intl and fixed observances. Use a Node build with full ICU. The year range is an input limit. Dates have not been independently verified for every year. An asterisk marks provisional moon-sighting dates. Regional calendars, religious authorities and local holidays can differ.
 
+## Select a scene for the current day
+
+~~~js
+import { indiaDay, sceneAt } from "@nomadprogrammer/festive-scenes/calendar";
+import { calculateYear } from "@nomadprogrammer/festive-scenes/india";
+
+const day = indiaDay(Date.now());
+const annual = calculateYear(Number(day.slice(0, 4)));
+const scene = sceneAt(day, annual);
+~~~
+
+Pass the ID to `<FestivalScenes scene={scene} />` or `widget.update({ scene })`. Cache annual results on the server. With demo enabled, choosing Default scene returns to this value. See [framework examples](FRAMEWORKS.md).
+
 ## Overlapping dates and local choices
 
 One scene appears per date. A combined label can include several observances. The selected effect determines priority, followed by label order. Choose an ID explicitly for your community.

@@ -1,0 +1,6 @@
+*/dist/
+*/build/
+*/.nuxt/
+*/.output/
+*/.svelte-kit/
+*.log

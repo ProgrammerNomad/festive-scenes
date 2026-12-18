@@ -1,0 +1,67 @@
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+  color-scheme: light;
+  --fs-bg: #fff;
+  --fs-ink: #133563;
+  --fs-line: #8ca6c5;
+}
+.controls[data-dark="true"] {
+  color-scheme: dark;
+  --fs-bg: #182940;
+  --fs-ink: #f1f7ff;
+  --fs-line: #758da9;
+}
+.controls button,
+.controls select {
+  box-sizing: border-box;
+  background: var(--fs-bg);
+  color: var(--fs-ink);
+  border: 1px solid var(--fs-line);
+  border-radius: 9px;
+  font: 500 14px/1.2 system-ui;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 0 10px;
+  min-width: 44px;
+}
+.controls select {
+  width: min(270px, 50vw);
+  max-width: 100%;
+  text-overflow: ellipsis;
+  appearance: auto;
+}
+.controls button[aria-label] {
+  font-size: 24px;
+}
+.controls button:hover:not(:disabled) {
+  background: #125dbf;
+  color: white;
+}
+.controls button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.controls :focus-visible {
+  outline: 3px solid #409dff;
+  outline-offset: 2px;
+}
+@media (max-width: 540px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    width: 100%;
+  }
+  .controls select {
+    width: 100%;
+    font-size: 16px;
+  }
+  .controls button:last-child {
+    grid-column: 1/-1;
+  }
+}

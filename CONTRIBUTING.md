@@ -6,7 +6,9 @@ Run `npm ci`, `npm test` and `npm run demo`. Open demo/index.html after each reb
 
 | Path | Responsibility |
 | --- | --- |
-| src/index.jsx | Public React components and motion preferences |
+| src/index.jsx | React components, demo controls and motion preferences |
+| src/browser.jsx | Browser mount, update and cleanup API |
+| src/scenes/Reactions.jsx | Pointer and tap animations |
 | src/calendar.mjs | Browser-safe exports and scene resolution |
 | src/calendar/ | Scene IDs, reviewed dates and the separate yearly calculator |
 | src/scenes/festivals/ | Festival illustrations, shared shapes, horizons and movement |
@@ -24,3 +26,9 @@ Run `npm ci`, `npm test` and `npm run demo`. Open demo/index.html after each reb
 5. Check both themes at 320, 375, 768 and 1440 pixels. Look for clipped artwork, horizontal scroll, abrupt color changes and controls obscured by effects. Test reduced motion and tab visibility.
 
 Keep promotions, tracking, branding, credentials and customer data out of the package. Only contribute work you have permission to distribute under the MIT license.
+
+Run `npx playwright install chromium` once, then `npm run test:browser`. Set BROWSER_CHANNEL to msedge to use installed Edge. Set SCENE_SITE to a local Mobrilz profile preview URL for the optional site checks.
+
+## Framework smoke tests
+
+From the repository root run npm pack. In test/frameworks run npm ci followed by npm install --no-save ../../nomadprogrammer-festive-scenes-0.2.0.tgz (adjust the filename for the version being tested). Run npm run build and npm test. Port 4569 must be available locally. The suite runs the packaged browser entry in five production builds, including SSR for Nuxt and SvelteKit. Set BROWSER_CHANNEL to msedge for installed Edge or install Playwright Chromium first.

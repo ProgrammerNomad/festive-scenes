@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Winter.module.css";
 
-function Pine({ x, y, size, lights }) {
+function Pine({ x, y, size, interactive, lights }) {
   return (
     <g
       transform={"translate(" + x + " " + y + ") scale(" + size + ")"}
       className={s.pine}
       onPointerDown={(e) =>
+        interactive &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches &&
         e.currentTarget
           .querySelectorAll("circle[data-powder]")
           .forEach((dot, i) =>
@@ -73,7 +75,7 @@ function Pine({ x, y, size, lights }) {
   );
 }
 
-export default function WinterVillage({ season, dark }) {
+export default function WinterVillage({ season, dark, interactive }) {
   const scene = useRef(null),
     eyes = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -90,7 +92,7 @@ export default function WinterVillage({ season, dark }) {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (!visible) return;
+    if (!visible || !interactive) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     function follow(e) {
       if (motion.matches) return;
@@ -105,13 +107,14 @@ export default function WinterVillage({ season, dark }) {
     }
     window.addEventListener("pointermove", follow, { passive: true });
     return () => window.removeEventListener("pointermove", follow);
-  }, [visible]);
+  }, [visible, interactive]);
   return (
     <div
       ref={scene}
       className={s.village}
       aria-hidden="true"
       data-visible={visible}
+      data-interactive={interactive}
       data-dark={dark}
       data-scene={season}
     >
@@ -165,6 +168,7 @@ export default function WinterVillage({ season, dark }) {
           [1520, 155, 0.88],
         ].map(([x, y, size], i) => (
           <Pine
+            interactive={interactive}
             key={x}
             x={x}
             y={y}

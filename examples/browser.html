@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Festive Scenes • Browser demo</title>
+    <link rel="stylesheet" href="./index.css" />
+    <style>
+      body {
+        margin: 0;
+        background: #101a32;
+        color: #fff;
+        font: 1rem system-ui;
+      }
+      main {
+        padding: 2rem 1rem;
+        max-width: 42rem;
+        margin: auto;
+      }
+      button {
+        padding: 0.8rem;
+        border-radius: 0.6rem;
+        border: none;
+        cursor: pointer;
+      }
+      footer {
+        padding-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Festive Scenes</h1>
+      <p>Try a scene, then hide the preview to return to the default.</p>
+      <button id="preview">Hide preview</button>
+      <button id="enable">Turn off scenes</button>
+    </main>
+    <footer id="footer"></footer>
+    <script type="module">
+      import { mountFestiveScenes } from "./browser.js";
+      let demo = true,
+        enabled = true;
+      const widget = mountFestiveScenes(document.querySelector("#footer"), {
+        scene: "onam",
+        dark: true,
+        demo,
+      });
+      document.querySelector("#preview").onclick = (e) => {
+        widget.update({ demo: (demo = !demo) });
+        e.currentTarget.textContent = demo ? "Hide preview" : "Show preview";
+      };
+      document.querySelector("#enable").onclick = (e) => {
+        widget.update({ enabled: (enabled = !enabled) });
+        e.currentTarget.textContent = enabled
+          ? "Turn off scenes"
+          : "Turn on scenes";
+      };
+    </script>
+  </body>
+</html>

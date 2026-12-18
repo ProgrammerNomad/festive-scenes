@@ -1,0 +1,23 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@angular/compiler": "^21.2.28",
+    "@angular/core": "^21.2.28",
+    "@angular/platform-browser": "^21.2.28",
+    "@sveltejs/adapter-node": "^5.5.8",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "nuxt": "^4.7.1",
+    "rxjs": "^7.8.2",
+    "svelte": "^5.61.1",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vue": "^3.5.48"
+  },
+  "scripts": {
+    "build": "vite build vue && vite build angular && vite build svelte && cd kit && vite build && cd ../nuxt && nuxt build",
+    "test": "node check.mjs"
+  }
+}

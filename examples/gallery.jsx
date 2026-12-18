@@ -1,13 +1,18 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { FestivalEffects, FestivalFooter } from "@nomadprogrammer/festive-scenes";
-import { seasons, festivals, resolveScene } from "@nomadprogrammer/festive-scenes/calendar";
+import {
+  FestivalEffects,
+  FestivalFooter,
+  FestivalPreview,
+} from "@nomadprogrammer/festive-scenes";
+import { resolveScene } from "@nomadprogrammer/festive-scenes/calendar";
 import "@nomadprogrammer/festive-scenes/styles.css";
 function Gallery() {
   const [scene, choose] = useState("onam"),
     [dark, theme] = useState(true),
     [effects, toggle] = useState(true);
-  const [title] = resolveScene(scene);
+  const [key, restart] = useState(0);
+  const [title] = scene === "off" ? ["Off"] : resolveScene(scene);
   return (
     <main className={dark ? "dark" : ""}>
       <section>
@@ -15,25 +20,16 @@ function Gallery() {
         <h1>{title}</h1>
         <p>Try a scene, switch the theme or show just the footer.</p>
         <nav>
-          <select
-            aria-label="Scene"
+          <FestivalPreview
+            enabled
             value={scene}
-            onChange={(e) => choose(e.target.value)}
-          >
-            {[seasons, festivals].map((list, i) => (
-              <optgroup key={i} label={i ? "Festivals" : "Seasons"}>
-                {Object.keys(list)
-                  .sort((a, b) =>
-                    resolveScene(a)[0].localeCompare(resolveScene(b)[0]),
-                  )
-                  .map((id) => (
-                    <option key={id} value={id}>
-                      {resolveScene(id)[0]}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
+            onChange={(v) => {
+              choose(v === "auto" ? "onam" : v);
+              restart((i) => i + 1);
+            }}
+            dark={dark}
+            canReplay={scene !== "off"}
+          />
           <button onClick={() => theme(!dark)}>
             {dark ? "Light" : "Dark"} mode
           </button>
@@ -47,13 +43,19 @@ function Gallery() {
           </label>
         </nav>
         <p>
-          <code>
-            {'<FestivalFooter scene="' + scene + '" dark={' + dark + "} />"}
-          </code>
+          {scene !== "off" && (
+            <code>
+              {'<FestivalFooter scene="' + scene + '" dark={' + dark + "} />"}
+            </code>
+          )}
         </p>
       </section>
-      <FestivalFooter scene={scene} dark={dark} />
-      {effects && <FestivalEffects scene={scene} dark={dark} />}
+      {scene !== "off" && (
+        <FestivalFooter key={key} scene={scene} dark={dark} />
+      )}
+      {scene !== "off" && effects && (
+        <FestivalEffects key={"effects-" + key} scene={scene} dark={dark} />
+      )}
     </main>
   );
 }

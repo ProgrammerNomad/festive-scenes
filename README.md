@@ -1,8 +1,8 @@
-# Festive Scenes for React
+# Festive Scenes
 
 [Scene catalog](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/SCENES.md) · [Next.js guide](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/USAGE.md) · [Calendar rules](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/CALENDAR.md) · [Report an issue](https://github.com/ProgrammerNomad/festive-scenes/issues)
 
-Add an animated festival landscape to a React footer. Choose a scene yourself or use the India calendar to change it throughout the year. Page effects such as petals, fireworks and snow are optional.
+Add an animated festival landscape to your website. Choose a scene yourself or use the India calendar to change it throughout the year. Page effects such as petals, fireworks and snow are optional.
 
 ![Six light and dark footer scenes including Diwali, Onam and Pongal](https://raw.githubusercontent.com/ProgrammerNomad/festive-scenes/main/docs/preview.png)
 
@@ -13,11 +13,56 @@ Add an animated festival landscape to a React footer. Choose a scene yourself or
 
 ## Install
 
-```sh
+~~~sh
 npm install @nomadprogrammer/festive-scenes
-```
+~~~
 
-Use React 18.2 or 19 with an ESM bundler that supports CSS imports. Include the stylesheet once at your application entry point.
+## React and Next.js
+
+Use React 18.2 or 19. Import the CSS once at the application root. In Next.js use `app/layout.tsx` or `pages/_app.tsx`.
+
+~~~jsx
+import "@nomadprogrammer/festive-scenes/styles.css";
+import { FestivalScenes } from "@nomadprogrammer/festive-scenes";
+
+export function Footer() {
+  return <FestivalScenes scene="onam" dark pageEffects={false} />;
+}
+~~~
+
+## Vue, Nuxt, Angular, Svelte, SvelteKit and plain JavaScript
+
+The browser entry bundles its renderer. Mount it after your framework creates an empty `<div id="festival"></div>`.
+
+~~~js
+import "@nomadprogrammer/festive-scenes/styles.css";
+import { mountFestiveScenes } from "@nomadprogrammer/festive-scenes/browser";
+
+const widget = mountFestiveScenes(document.getElementById("festival"), {
+  scene: "diwali", dark: true, interactive: true
+});
+widget.update({ scene: "holi" });
+// Call widget.destroy() when the host is removed.
+~~~
+
+[Copy the example for your framework](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/FRAMEWORKS.md) or [browse the 65 scene IDs](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/SCENES.md).
+
+## Settings
+
+| Option | Default | What it controls |
+| --- | --- | --- |
+| `scene` | Required | Festival or season ID |
+| `dark` | false | Colors for dark backgrounds |
+| `enabled` | true | The entire widget, including its controls |
+| `demo` | false | Picker, previous, next, replay and off |
+| `interactive` | true | Mouse and tap reactions such as ripples, petals and sparks |
+| `pageEffects` | true | Full-page particles, snow, sleigh and fireworks |
+
+To show the picker only in development, pass `demo={import.meta.env.DEV}` in Vite or `demo={process.env.NODE_ENV === "development"}` in Next.js. Omit `demo` to keep controls hidden. Reduced motion disables animation and pointer reactions.
+
+## Custom React layout
+
+Place the overlay and footer separately when they need different parents.
 
 ```jsx
 import "@nomadprogrammer/festive-scenes/styles.css";
@@ -53,7 +98,7 @@ Remove `FestivalEffects` for a footer alone. Try `diwali`, `pongal`, `holi`, `mo
 
 For weather scenes, use `spring`, `summer`, `monsoon`, `autumn` or `winter`. The [full catalog](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/SCENES.md) lists all 65 IDs.
 
-## Components and layout
+## Separate React components and layout
 
 Both components accept a required `scene` string and an optional `dark` boolean that defaults to false. Mount one of each at most.
 
