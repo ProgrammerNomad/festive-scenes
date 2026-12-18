@@ -1,0 +1,168 @@
+.branch,
+.fronds {
+  animation: wind 4s ease-in-out infinite alternate;
+}
+.petal {
+  animation: fall 6s ease-in-out infinite;
+}
+.butterfly {
+  animation: flight 5s ease-in-out infinite alternate;
+}
+.wings {
+  animation: beat 0.26s ease-in-out infinite alternate;
+}
+.sun {
+  animation: sunrise 4s ease-in-out infinite alternate;
+}
+.glitter {
+  animation: glitter 2s ease-in-out infinite alternate;
+}
+.boat {
+  animation: rock 3.2s ease-in-out infinite alternate;
+}
+.waves {
+  animation: waves 6s ease-in-out infinite alternate;
+}
+.cloud {
+  animation: cloud 8s ease-in-out infinite alternate;
+}
+.ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ripple 2.6s ease-out infinite;
+}
+.rain {
+  animation: rain 1.17s linear infinite;
+}
+.maple {
+  animation: drift 7s ease-in-out infinite;
+}
+@keyframes wind {
+  from {
+    transform: skewX(-2deg);
+  }
+  to {
+    transform: skewX(4deg);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 9px);
+  }
+  18%,
+  77% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(28px, 69px) rotate(122deg);
+  }
+  100% {
+    transform: translate(6px, 170px) rotate(305deg);
+    opacity: 0;
+  }
+}
+@keyframes flight {
+  0% {
+    transform: translate(-42px, 9px);
+  }
+  55% {
+    transform: translate(12px, -40px);
+  }
+  100% {
+    transform: translate(48px, -8px);
+  }
+}
+@keyframes beat {
+  to {
+    transform: scaleX(0.22);
+  }
+}
+@keyframes sunrise {
+  from {
+    opacity: 0.55;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+@keyframes glitter {
+  from {
+    opacity: 0.5;
+    transform: translateX(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(7px);
+  }
+}
+@keyframes rock {
+  from {
+    transform: translate(-16px, -4px) rotate(-5deg);
+  }
+  to {
+    transform: translate(16px, 3px) rotate(5deg);
+  }
+}
+@keyframes waves {
+  from {
+    transform: translate(-68px, 1px);
+  }
+  to {
+    transform: translate(72px, -9px);
+  }
+}
+@keyframes cloud {
+  from {
+    transform: translateX(-50px);
+  }
+  to {
+    transform: translateX(55px);
+  }
+}
+@keyframes ripple {
+  from {
+    transform: scale(0.12);
+    opacity: 0.95;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes rain {
+  0% {
+    transform: translate(22px, 40px);
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate(-15px, 151px);
+    opacity: 0;
+  }
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) rotate(-20deg);
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(75px, 86px) rotate(100deg);
+  }
+  60% {
+    transform: translate(46px, 111px) rotate(40deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(147px, 184px) rotate(320deg);
+  }
+}

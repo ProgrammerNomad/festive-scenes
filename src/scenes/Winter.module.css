@@ -1,0 +1,161 @@
+.village {
+  position: relative;
+  overflow: hidden;
+  height: clamp(168px, 15vw, max(280px, 13.34vw));
+  background: linear-gradient(transparent, #d7eaff18 12%, #d7eaff 55%, #99d3ff);
+  contain: paint;
+}
+.village[data-dark="true"] {
+  background: linear-gradient(transparent, #17375d18 12%, #17375d 58%, #17589b);
+}
+.village svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.village[data-visible="false"] * {
+  animation-play-state: paused !important;
+}
+.pine,
+.cabin {
+  cursor: pointer;
+}
+.glow {
+  opacity: 0.38;
+  transition: opacity 0.4s;
+}
+.cabin:hover .glow,
+.cabin:active .glow {
+  opacity: 1;
+}
+.smoke {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: rise 4.5s infinite ease-out;
+}
+.blink {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: blink 6s infinite;
+}
+.light {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shine 3s infinite alternate;
+}
+.light:nth-child(odd) {
+  animation-delay: -2s;
+}
+
+.star {
+  display: none;
+}
+.village[data-dark="true"] .star {
+  display: block;
+  position: absolute;
+  top: 22px;
+  left: 63%;
+  background: linear-gradient(90deg, white, transparent);
+  width: 96px;
+  height: 2px;
+  animation: shoot 19s infinite;
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  25% {
+    opacity: 0.8;
+    transform: translate(3px, -15px) scale(1);
+  }
+  60% {
+    opacity: 0.38;
+    transform: translate(13px, -30px) scale(1.55);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(21px, -42px) scale(2);
+  }
+}
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes shine {
+  0%,
+  65%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.8);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes shoot {
+  0%,
+  5%,
+  100% {
+    opacity: 0;
+    transform: translate(-200px, 80px) rotate(-22deg);
+  }
+  1% {
+    transform: rotate(-22deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+}
+@media (max-width: 700px) {
+  .village {
+    height: 218px;
+  }
+  .village::after {
+    content: "";
+    display: block;
+    height: 50px;
+    background: linear-gradient(#a4d5ff, #def3ff);
+  }
+  .village svg:first-child {
+    height: 168px;
+  }
+}
+.breeze {
+  animation: breeze 4.5s ease-in-out infinite alternate;
+}
+.snowStar {
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes breeze {
+  from {
+    transform: skewX(-1deg);
+  }
+  to {
+    transform: skewX(2.5deg);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+    transform: translate(5px, 9px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .village * {
+    animation: none !important;
+  }
+}

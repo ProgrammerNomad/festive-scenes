@@ -1,0 +1,13 @@
+export type EventEntry = [title: string, effect: string];
+export type Annual = Record<string, EventEntry>;
+export type Scene = Festival | Season;
+export const festivals: Record<Festival, EventEntry>;
+export const seasons: Record<Season, string>;
+export const calendar: Annual;
+export function sceneAt(date: string, annual?: Annual): Scene;
+export function resolveScene(scene: Scene): EventEntry;
+export function sceneFor(name: string, effect: string): Festival | undefined;
+export function eventAt(date: string, annual?: Annual): EventEntry;
+export function indiaDay(timestamp: number): string;
+export function nextUpdate(timestamp: number): number;
+export function isWinter(effect: string): boolean;

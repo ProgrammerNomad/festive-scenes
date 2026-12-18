@@ -1,0 +1,63 @@
+{
+  "name": "festive-scenes",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Animated festival footers, seasonal effects and an India calendar for React.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProgrammerNomad/festive-scenes.git"
+  },
+  "keywords": [
+    "react",
+    "festivals",
+    "diwali",
+    "animation",
+    "christmas",
+    "india"
+  ],
+  "files": [
+    "dist",
+    "docs/*.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "examples/gallery.jsx"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/index.css",
+    "./calendar": {
+      "types": "./dist/calendar.d.ts",
+      "import": "./dist/calendar.js"
+    },
+    "./india": {
+      "types": "./dist/india.d.ts",
+      "import": "./dist/india.js"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node test/calendar.mjs && node test/render.mjs",
+    "prepack": "npm run build",
+    "demo": "npm run build && node examples/build.mjs",
+    "catalog": "node test/catalog.mjs"
+  },
+  "dependencies": {
+    "panchanga": "0.3.0"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

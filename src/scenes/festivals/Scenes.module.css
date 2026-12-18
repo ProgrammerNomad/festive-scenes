@@ -1,0 +1,295 @@
+.horizon {
+  pointer-events: none;
+}
+.art {
+  overflow: visible;
+}
+.turn {
+  animation: turn 30s linear infinite;
+}
+.flicker {
+  animation: flicker 1.5s ease-in-out infinite alternate;
+}
+.sway {
+  animation: sway 3s ease-in-out infinite alternate;
+}
+.bob {
+  animation: bob 3.6s ease-in-out infinite alternate;
+}
+.grain {
+  animation: grain 3.6s ease-in-out infinite alternate;
+}
+.breathe {
+  animation: pulse 3.3s ease-in-out infinite alternate;
+}
+.twinkle {
+  animation: pulse 2.1s ease-in-out infinite alternate;
+}
+.page {
+  animation: page 6s ease-in-out infinite;
+}
+.banner {
+  animation: banner 2.3s ease-in-out infinite alternate;
+}
+.drum {
+  animation: drum 1.4s ease-in-out infinite;
+}
+.music {
+  animation: music 2.7s ease-in-out infinite alternate;
+}
+.rock {
+  animation: rock 4s ease-in-out infinite alternate;
+}
+.row {
+  animation: row 7s ease-in-out infinite alternate;
+}
+.water {
+  animation: water 4s ease-in-out infinite alternate;
+}
+.paddle {
+  animation: paddle 1.7s ease-in-out infinite alternate;
+}
+.dawn {
+  animation: dawn 8s ease-in-out infinite alternate;
+}
+.boil {
+  animation: boil 1.3s ease-in-out infinite alternate;
+}
+.procession {
+  animation: walk 11s ease-in-out infinite alternate;
+}
+.arrow {
+  animation: arrow 5s ease-in-out infinite;
+}
+.tap,
+.beat {
+  animation: tap 1.45s ease-in-out infinite alternate;
+}
+.beat {
+  animation-name: beat;
+}
+.sieve {
+  animation: sieve 5s ease-in-out infinite alternate;
+}
+.coin {
+  animation: coin 4s ease-out infinite;
+}
+.ignite {
+  animation: ignite 4s ease-in-out infinite;
+}
+.lift {
+  animation: lift 5.5s linear infinite;
+}
+.fall {
+  animation: fall 5.5s ease-in-out infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flicker {
+  from {
+    transform: skewX(-6deg) scaleY(0.86);
+  }
+  to {
+    transform: skewX(7deg);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+@keyframes bob {
+  from {
+    transform: translateY(4px);
+  }
+  to {
+    transform: translateY(-4px);
+  }
+}
+@keyframes grain {
+  from {
+    transform: skewX(-4deg);
+  }
+  to {
+    transform: skewX(9deg);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.52;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page {
+  0%,
+  35% {
+    transform: scaleX(1);
+  }
+  78%,
+  100% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes banner {
+  from {
+    transform: skewY(-3deg) scaleX(0.88);
+  }
+  to {
+    transform: skewY(5deg);
+  }
+}
+@keyframes drum {
+  0%,
+  40%,
+  80% {
+    transform: rotate(-6deg);
+  }
+  20%,
+  50%,
+  100% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes music {
+  to {
+    transform: rotate(9deg);
+  }
+}
+@keyframes rock {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes row {
+  from {
+    transform: translate(-38px, 0) rotate(1deg);
+  }
+  to {
+    transform: translate(38px, 4px) rotate(-1deg);
+  }
+}
+@keyframes water {
+  from {
+    transform: translateX(-11px);
+    opacity: 0.45;
+  }
+  to {
+    transform: translateX(11px);
+    opacity: 0.95;
+  }
+}
+@keyframes paddle {
+  from {
+    transform: skewX(-25deg);
+  }
+  to {
+    transform: skewX(15deg);
+  }
+}
+@keyframes dawn {
+  from {
+    transform: translateY(34px);
+  }
+  to {
+    transform: translateY(-9px);
+  }
+}
+@keyframes boil {
+  to {
+    transform: translateY(-8px) scale(1.13);
+  }
+}
+@keyframes walk {
+  from {
+    transform: translateX(-95px);
+  }
+  to {
+    transform: translateX(95px);
+  }
+}
+@keyframes arrow {
+  0%,
+  40% {
+    transform: translateX(-19px);
+  }
+  52%,
+  74% {
+    transform: translateX(49px);
+  }
+}
+@keyframes tap {
+  to {
+    transform: rotate(34deg);
+  }
+}
+@keyframes beat {
+  to {
+    transform: rotate(-34deg);
+  }
+}
+@keyframes sieve {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: translateX(28px);
+  }
+}
+@keyframes coin {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-87px) scaleX(0.38);
+  }
+}
+@keyframes ignite {
+  0%,
+  100% {
+    opacity: 0.58;
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-12px);
+  }
+}
+@keyframes lift {
+  0% {
+    opacity: 0;
+  }
+  30%,
+  65% {
+    opacity: 0.94;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -128px) rotate(180deg);
+  }
+}
+@keyframes fall {
+  0% {
+    opacity: 0;
+  }
+  22%,
+  77% {
+    opacity: 0.91;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(24px, 132px) rotate(280deg);
+  }
+}

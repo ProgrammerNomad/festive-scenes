@@ -1,0 +1,304 @@
+.scene {
+  position: relative;
+  height: clamp(180px, 15vw, 260px);
+  overflow: hidden;
+  pointer-events: none;
+  --horizon: var(--sky);
+  --rise: clamp(38px, 4vw, 68px);
+  isolation: isolate;
+  padding-top: var(--rise);
+  box-sizing: content-box;
+}
+.scene[data-dark="true"] {
+  --horizon: color-mix(in srgb, var(--sky) 54%, #101d39);
+}
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--horizon) 4%, transparent) 12%,
+    color-mix(in srgb, var(--horizon) 22%, transparent) 30%,
+    color-mix(in srgb, var(--horizon) 66%, transparent) 51%,
+    var(--horizon) 70%,
+    var(--near) 92%
+  );
+}
+.scene svg {
+  position: absolute;
+  inset: var(--rise) 0 0;
+  margin: auto;
+  width: 100%;
+  height: calc(100% - var(--rise));
+  display: block;
+}
+.scene svg:first-child {
+  mask-image: linear-gradient(transparent, #000 16%);
+}
+.scene svg:nth-child(2) {
+  overflow: visible;
+  max-width: calc(clamp(180px, 15vw, 260px) * 600 / 210);
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flicker 1.6s ease-in-out infinite alternate;
+}
+.swing {
+  animation: sway 3s ease-in-out infinite alternate;
+}
+.spark {
+  animation: shine 2.5s ease-in-out infinite alternate;
+}
+.scene[data-playing="false"] * {
+  animation-play-state: paused;
+}
+@keyframes flicker {
+  from {
+    transform: skewX(-6deg) scaleY(0.88);
+  }
+  to {
+    transform: skewX(5deg) scaleY(1.07);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes shine {
+  from {
+    opacity: 0.16;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+@media (max-width: 480px) {
+  .scene {
+    height: calc(42vw + 42px);
+  }
+  .scene svg {
+    bottom: 42px;
+    height: 42vw;
+  }
+  .scene svg:only-child {
+    overflow: visible;
+    mask-image: none;
+  }
+  .scene:not(:has(svg:only-child))::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 62px;
+    background: linear-gradient(transparent, var(--near) 20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene * {
+    animation: none !important;
+  }
+}
+/* Both curves meet at the wheel hub throughout the wave. */
+.ribbon {
+  animation: wave 5.8s linear infinite;
+}
+.chakra {
+  animation: turn 36s linear infinite;
+}
+.spin {
+  animation: turn 46s linear infinite;
+}
+.flock {
+  animation: cross 15s linear -3s infinite;
+}
+.wings {
+  animation: flap 0.63s ease-in-out infinite alternate;
+}
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 3s ease-in-out infinite alternate;
+}
+.kite {
+  animation: float 5s ease-in-out infinite alternate;
+}
+.fan {
+  animation: fan 3.3s ease-in-out infinite alternate;
+}
+.powder {
+  animation: powder 3s ease-out infinite;
+}
+.rain {
+  animation: rain 1s linear infinite;
+}
+.petal {
+  animation: petal 7s ease-in-out infinite;
+}
+.rise {
+  animation: rise 6s linear infinite;
+}
+.cloud {
+  animation: cloud 7s ease-in-out infinite alternate;
+}
+.bloom {
+  animation: bloom 4.5s ease-in-out infinite alternate;
+}
+.leaves {
+  animation: leaves 4.5s ease-in-out infinite alternate;
+}
+@keyframes wave {
+  0%,
+  100% {
+    d: path("M-30 86 C80 -12 151 173 300 78 S510 147 630 59");
+  }
+  25% {
+    d: path("M-30 126 C90 2 182 86 300 78 S521 31 630 116");
+  }
+  50% {
+    d: path("M-30 65 C80 167 151 -12 300 78 S510 7 630 98");
+  }
+  75% {
+    d: path("M-30 46 C90 128 182 72 300 78 S521 144 630 44");
+  }
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cross {
+  0% {
+    opacity: 0;
+    transform: translate(-20px, 48px);
+  }
+  16%,
+  78% {
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(310px, 10px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(690px, 42px);
+  }
+}
+@keyframes flap {
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.62;
+    transform: scale(0.87);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes float {
+  from {
+    transform: translate(-8px, 14px) rotate(-10deg);
+  }
+  to {
+    transform: translate(12px, -6px) rotate(12deg);
+  }
+}
+@keyframes fan {
+  to {
+    transform: rotate(var(--tilt)) scaleY(0.935);
+  }
+}
+@keyframes powder {
+  0% {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  18%,
+  46% {
+    opacity: 0.95;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: translate(8px, -56px);
+  }
+}
+@keyframes rain {
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  20%,
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-23px, 155px);
+  }
+}
+@keyframes petal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  22%,
+  68% {
+    opacity: 0.85;
+  }
+  48% {
+    transform: translate(23px, 70px) rotate(175deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, 148px) rotate(340deg);
+  }
+}
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(155px);
+  }
+  25%,
+  65% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, 14px) rotate(110deg);
+  }
+}
+@keyframes cloud {
+  from {
+    transform: translateX(-34px);
+  }
+  to {
+    transform: translateX(32px);
+  }
+}
+@keyframes bloom {
+  from {
+    transform: scale(0.79, 1.04);
+  }
+  to {
+    transform: scale(1.12, 0.87);
+  }
+}
+@keyframes leaves {
+  from {
+    transform: skewX(-3deg);
+  }
+  to {
+    transform: skewX(4deg);
+  }
+}

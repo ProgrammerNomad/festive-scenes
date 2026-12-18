@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Festive Scenes • Gallery</title>
+    <link rel="stylesheet" href="./gallery.css" />
+    <style>
+      body {
+        margin: 0;
+        font:
+          1rem/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: #fff8ed;
+        color: #18203c;
+      }
+      main.dark {
+        background: #101a32;
+        color: #fff8ed;
+        color-scheme: dark;
+      }
+      section {
+        margin: auto;
+        padding: 2rem 1rem;
+        max-width: 42rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 6vw, 4rem);
+        line-height: 1.1;
+        margin: 0.35em 0;
+      }
+      select,
+      button {
+        font: inherit;
+        border-radius: 0.5rem;
+        padding: 0.55rem;
+        border: 1px solid #8893ad;
+        max-width: 100%;
+      }
+      nav {
+        display: flex;
+        gap: 1em;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      button {
+        cursor: pointer;
+        background: #244ac6;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script defer src="./gallery.js"></script>
+  </body>
+</html>
