@@ -1,4 +1,6 @@
-# Festive Scenes
+# Festive Scenes for React
+
+[Scene catalog](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/SCENES.md) · [Next.js guide](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/USAGE.md) · [Calendar rules](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/CALENDAR.md) · [Report an issue](https://github.com/ProgrammerNomad/festive-scenes/issues)
 
 Add an animated festival landscape to a React footer. Choose a scene yourself or use the India calendar to change it throughout the year. Page effects such as petals, fireworks and snow are optional.
 
@@ -9,26 +11,11 @@ Add an animated festival landscape to a React footer. Choose a scene yourself or
 - Light and dark themes, reduced motion support and TypeScript declarations
 - No API key, external artwork requests or UI framework required
 
-## Try it locally
-
-Use Node.js 22 or 24 with npm.
-
-```sh
-git clone https://github.com/ProgrammerNomad/festive-scenes.git
-cd festive-scenes
-npm ci
-npm run demo
-```
-
-Open **demo/index.html** in a browser. The gallery has a scene picker, a theme switch and a page effects checkbox. Run the command again after source changes.
-
 ## Install
 
 ```sh
 npm install @nomadprogrammer/festive-scenes
 ```
-
-To test a local build before publication, run `npm pack` in this repository. In your app, run `npm install ../festive-scenes/nomadprogrammer-festive-scenes-0.1.0.tgz`, adjusting the path as needed.
 
 Use React 18.2 or 19 with an ESM bundler that supports CSS imports. Include the stylesheet once at your application entry point.
 
@@ -50,7 +37,45 @@ export default function App() {
 }
 ```
 
-Remove `FestivalEffects` for a footer alone. Try `diwali`, `pongal`, `holi`, `monsoon`, `christmas` or `newyear`. The [scene catalog](docs/SCENES.md) lists all IDs.
+Remove `FestivalEffects` for a footer alone. Try `diwali`, `pongal`, `holi`, `monsoon`, `christmas` or `newyear`. The [scene catalog](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/SCENES.md) lists all IDs.
+
+## Scenes to try
+
+| Scene ID | What visitors see |
+| --- | --- |
+| `onam` | A snake boat with moving oars on the water |
+| `pongal` | A bubbling pot framed by sugarcane |
+| `diwali` | Glowing lamps and rangoli, with optional fireworks |
+| `holi` | Bowls of colored powder and drifting color |
+| `independence` | A waving tricolor above the Red Fort |
+| `christmas` | A snowy village with an optional sleigh crossing the page |
+| `newyear` | A winter landscape with optional fireworks |
+
+For weather scenes, use `spring`, `summer`, `monsoon`, `autumn` or `winter`. The [full catalog](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/SCENES.md) lists all 65 IDs.
+
+## Components and layout
+
+Both components accept a required `scene` string and an optional `dark` boolean that defaults to false. Mount one of each at most.
+
+- **FestivalFooter** fills the width of its parent. Place it after your footer links, outside the padded content wrapper. Set the background on the parent so the transparent top blends into it.
+- **FestivalEffects** adds a fixed overlay that lets clicks pass through. Mount it near the application root. Leave it out when you only want the landscape.
+
+When visitors prefer reduced motion, the footer stays still and the overlay stays off. Footer animation pauses off screen. Keep announcements and links in your own HTML because the artwork is decorative.
+
+### Next.js
+
+Import `@nomadprogrammer/festive-scenes/styles.css` once in `app/layout.tsx` for the App Router or `pages/_app.tsx` for the Pages Router. Keep the yearly calculator in a server route or build step. Pass the selected scene ID to the components.
+
+### TypeScript
+
+```tsx
+import type { Scene } from "@nomadprogrammer/festive-scenes/calendar";
+import { FestivalFooter } from "@nomadprogrammer/festive-scenes";
+
+export function SiteFooter({ scene, dark }: { scene: Scene; dark: boolean }) {
+  return <footer><FestivalFooter scene={scene} dark={dark} /></footer>;
+}
+```
 
 ## Choose today's scene
 
@@ -65,13 +90,28 @@ const events = calculateYear(Number(day.slice(0, 4)));
 const scene = sceneAt(day, events);
 ```
 
-Dates follow Indian Standard Time. Regional traditions and moon sightings can differ. [Calendar details and overrides](docs/CALENDAR.md) explain how to choose a local observance.
+Dates follow Indian Standard Time. Regional traditions and moon sightings can differ. [Calendar details and overrides](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/CALENDAR.md) explain how to choose a local observance.
+
+For a local celebration, choose a scene explicitly. For example, use `day === "2027-01-15" ? "pongal" : sceneAt(day, events)` to feature Pongal when several observances share a date. Refresh the date at midnight IST on long-running pages.
+
+## Try it locally
+
+Use Node.js 22 or 24 with npm.
+
+```sh
+git clone https://github.com/ProgrammerNomad/festive-scenes.git
+cd festive-scenes
+npm ci
+npm run demo
+```
+
+Open **demo/index.html** in a browser. The gallery has a scene picker, a theme switch and a page effects checkbox. Run the command again after source changes.
 
 ## Guides
 
-- [React, Next.js and API reference](docs/USAGE.md)
-- [Gallery source](examples/gallery.jsx)
-- [Contributing and testing](CONTRIBUTING.md)
-- [Release checklist](docs/RELEASING.md)
+- [React, Next.js and API reference](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/USAGE.md)
+- [Gallery source](https://github.com/ProgrammerNomad/festive-scenes/blob/main/examples/gallery.jsx)
+- [Contributing and testing](https://github.com/ProgrammerNomad/festive-scenes/blob/main/CONTRIBUTING.md)
+- [Release checklist](https://github.com/ProgrammerNomad/festive-scenes/blob/main/docs/RELEASING.md)
 
 MIT licensed. The India calculator uses [panchanga](https://www.npmjs.com/package/panchanga).

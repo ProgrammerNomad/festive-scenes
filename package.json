@@ -1,8 +1,8 @@
 {
   "name": "@nomadprogrammer/festive-scenes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "Animated festival footers, seasonal effects and an India calendar for React.",
+  "description": "Animated React footers and page effects for 57 festivals and 8 seasonal scenes, with dark mode, TypeScript and an India festival calendar.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,11 +10,21 @@
   },
   "keywords": [
     "react",
-    "festivals",
+    "nextjs",
+    "typescript",
+    "festival",
+    "seasonal-animation",
+    "footer",
+    "svg",
+    "canvas",
+    "india",
+    "festival-calendar",
     "diwali",
-    "animation",
+    "holi",
     "christmas",
-    "india"
+    "snowfall",
+    "fireworks",
+    "reduced-motion"
   ],
   "files": [
     "dist",
@@ -63,5 +73,9 @@
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
+  },
+  "homepage": "https://github.com/ProgrammerNomad/festive-scenes#readme",
+  "bugs": {
+    "url": "https://github.com/ProgrammerNomad/festive-scenes/issues"
   }
 }
