@@ -1,13 +1,13 @@
 import { createElement } from "react";
 import { renderToStaticMarkup as render } from "react-dom/server";
-import { FestivalFooter, FestivalEffects } from "festive-scenes";
+import { FestivalFooter, FestivalEffects } from "@nomadprogrammer/festive-scenes";
 import {
   festivals,
   seasons,
   sceneAt,
   calendar,
   sceneFor,
-} from "festive-scenes/calendar";
+} from "@nomadprogrammer/festive-scenes/calendar";
 import assert from "node:assert/strict";
 const unique = new Set();
 for (const scene of Object.keys({ ...festivals, ...seasons })) {

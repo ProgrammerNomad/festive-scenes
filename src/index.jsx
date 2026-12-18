@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { resolveScene, isWinter } from "festive-scenes/calendar";
+import { resolveScene, isWinter } from "@nomadprogrammer/festive-scenes/calendar";
 import Landscape from "./scenes/FestivalLandscape";
 import Village from "./scenes/WinterVillage";
 import Snow from "./scenes/ChristmasSnowfall";

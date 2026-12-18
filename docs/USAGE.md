@@ -15,12 +15,12 @@ With reduced motion enabled, the footer stays still and the overlay stays unmoun
 
 ## Next.js
 
-For the Pages Router, import `festive-scenes/styles.css` in `pages/_app.js`. For the App Router, import it in `app/layout.jsx`. Calculate the ID on the server, and pass the string to your component. A minimal App Router page follows.
+For the Pages Router, import `@nomadprogrammer/festive-scenes/styles.css` in `pages/_app.js`. For the App Router, import it in `app/layout.jsx`. Calculate the ID on the server, and pass the string to your component. A minimal App Router page follows.
 
 ```jsx
-import { FestivalFooter } from "festive-scenes";
-import { sceneAt, indiaDay } from "festive-scenes/calendar";
-import { calculateYear } from "festive-scenes/india";
+import { FestivalFooter } from "@nomadprogrammer/festive-scenes";
+import { sceneAt, indiaDay } from "@nomadprogrammer/festive-scenes/calendar";
+import { calculateYear } from "@nomadprogrammer/festive-scenes/india";
 
 export const revalidate = 3600;
 
@@ -36,8 +36,8 @@ Hourly revalidation may serve yesterday's scene for a while. For exact rollover 
 ## TypeScript and selection
 
 ```tsx
-import type { Scene } from "festive-scenes/calendar";
-import { festivals, seasons, resolveScene } from "festive-scenes/calendar";
+import type { Scene } from "@nomadprogrammer/festive-scenes/calendar";
+import { festivals, seasons, resolveScene } from "@nomadprogrammer/festive-scenes/calendar";
 
 const ids = Object.keys({ ...festivals, ...seasons }) as Scene[];
 const options = ids.map(id => ({ id, label: resolveScene(id)[0] }));

@@ -14,7 +14,7 @@ for (const [name, path] of Object.entries({
     loader: { ".js": "jsx" },
     format: "esm",
     target: "es2020",
-    external: ["react", "panchanga", "festive-scenes/calendar"],
+    external: ["react", "panchanga", "@nomadprogrammer/festive-scenes/calendar"],
     banner: name === "index" ? { js: '"use client";' } : {},
     minifyWhitespace: true,
     minifySyntax: true,

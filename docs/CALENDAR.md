@@ -1,6 +1,6 @@
 # India calendar
 
-`festive-scenes/calendar` provides small, synchronous helpers. `festive-scenes/india` adds the yearly calculator. Keep the latter in Node.js or a build step to keep astronomical calculations off the browser's main thread.
+`@nomadprogrammer/festive-scenes/calendar` provides small, synchronous helpers. `@nomadprogrammer/festive-scenes/india` adds the yearly calculator. Keep the latter in Node.js or a build step to keep astronomical calculations off the browser's main thread.
 
 | Function | Result |
 | --- | --- |
@@ -22,7 +22,7 @@ The calculator uses New Delhi coordinates, Indian Standard Time, panchanga rules
 One scene appears per date. A combined label can include several observances. The selected effect determines priority, followed by label order. Choose an ID explicitly for your community.
 
 ```js
-import { sceneAt } from "festive-scenes/calendar";
+import { sceneAt } from "@nomadprogrammer/festive-scenes/calendar";
 const overrides = { "2027-01-15": "pongal" };
 const choose = (day, annual) => overrides[day] ?? sceneAt(day, annual);
 ```
@@ -32,7 +32,7 @@ const choose = (day, annual) => overrides[day] ?? sceneAt(day, annual);
 Fetch the new year's table when the year changes. A client-side timer can also refresh the day after a tab wakes up.
 
 ```js
-import { indiaDay, nextUpdate } from "festive-scenes/calendar";
+import { indiaDay, nextUpdate } from "@nomadprogrammer/festive-scenes/calendar";
 export function watchDay(update) {
   let timer;
   function sync() {

@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { FestivalEffects, FestivalFooter } from "festive-scenes";
-import { seasons, festivals, resolveScene } from "festive-scenes/calendar";
-import "festive-scenes/styles.css";
+import { FestivalEffects, FestivalFooter } from "@nomadprogrammer/festive-scenes";
+import { seasons, festivals, resolveScene } from "@nomadprogrammer/festive-scenes/calendar";
+import "@nomadprogrammer/festive-scenes/styles.css";
 function Gallery() {
   const [scene, choose] = useState("onam"),
     [dark, theme] = useState(true),

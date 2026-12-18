@@ -1,12 +1,12 @@
-import { sceneAt, festivals, seasons } from "festive-scenes/calendar";
-import { calculateYear } from "festive-scenes/india";
+import { sceneAt, festivals, seasons } from "@nomadprogrammer/festive-scenes/calendar";
+import { calculateYear } from "@nomadprogrammer/festive-scenes/india";
 import assert from "node:assert/strict";
 import {
   calendar,
   eventAt,
   indiaDay,
   nextUpdate,
-} from "festive-scenes/calendar";
+} from "@nomadprogrammer/festive-scenes/calendar";
 
 const before = Date.parse("2026-12-24T18:29:59.999Z");
 assert.equal(indiaDay(before), "2026-12-24");

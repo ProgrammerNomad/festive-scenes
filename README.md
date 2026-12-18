@@ -24,13 +24,17 @@ Open **demo/index.html** in a browser. The gallery has a scene picker, a theme s
 
 ## Install
 
-For the first release, run `npm pack` in this repository. In your app, run `npm install ../festive-scenes/festive-scenes-0.1.0.tgz`, adjusting the path as needed. After publication, use `npm install festive-scenes`.
+```sh
+npm install @nomadprogrammer/festive-scenes
+```
+
+To test a local build before publication, run `npm pack` in this repository. In your app, run `npm install ../festive-scenes/nomadprogrammer-festive-scenes-0.1.0.tgz`, adjusting the path as needed.
 
 Use React 18.2 or 19 with an ESM bundler that supports CSS imports. Include the stylesheet once at your application entry point.
 
 ```jsx
-import "festive-scenes/styles.css";
-import { FestivalFooter, FestivalEffects } from "festive-scenes";
+import "@nomadprogrammer/festive-scenes/styles.css";
+import { FestivalFooter, FestivalEffects } from "@nomadprogrammer/festive-scenes";
 
 export default function App() {
   return (
@@ -53,8 +57,8 @@ Remove `FestivalEffects` for a footer alone. Try `diwali`, `pongal`, `holi`, `mo
 Run this in a server route or during static generation. Pass the resulting ID to both components. Cache the annual table by year.
 
 ```js
-import { indiaDay, sceneAt } from "festive-scenes/calendar";
-import { calculateYear } from "festive-scenes/india";
+import { indiaDay, sceneAt } from "@nomadprogrammer/festive-scenes/calendar";
+import { calculateYear } from "@nomadprogrammer/festive-scenes/india";
 
 const day = indiaDay(Date.now());
 const events = calculateYear(Number(day.slice(0, 4)));
