@@ -1,6 +1,6 @@
 # Integration guide
 
-## Settings in 0.2.1
+## Settings in 0.2.0
 
 [Framework examples](FRAMEWORKS.md) cover installation and cleanup. Both FestivalScenes and mountFestiveScenes accept the same six options. Set scene to a [catalog ID](SCENES.md). Set dark to match your background. The following example keeps the footer interactive while disabling the overlay.
 

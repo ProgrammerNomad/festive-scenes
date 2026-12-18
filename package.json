@@ -1,6 +1,6 @@
 {
   "name": "@nomadprogrammer/festive-scenes",
-  "version": "0.2.1",
+  "version": "0.2.0",
   "type": "module",
   "description": "Interactive festival footers and seasonal effects for React, Next.js, Vue, Nuxt, Angular, Svelte, SvelteKit and plain JavaScript. Includes 65 scenes and an India calendar.",
   "license": "MIT",
@@ -66,7 +66,7 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "npm run build && node test/calendar.mjs && node test/render.mjs",
-    "prepack": "npm run build",
+    "prepack": "npm test",
     "demo": "npm run build && node examples/build.mjs",
     "catalog": "node test/catalog.mjs",
     "test:browser": "npm run demo && node test/browser.mjs"

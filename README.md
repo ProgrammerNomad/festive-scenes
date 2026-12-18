@@ -19,7 +19,7 @@ npm install @nomadprogrammer/festive-scenes
 
 The package ships ES modules. Use the React entry with React 18.2 or 19, or use the standalone browser entry with any DOM-based framework.
 
-**Upgrading to 0.2.1** — If your app imports `@nomadprogrammer/festive-scenes/india`, add `panchanga` directly with `npm install panchanga@^0.3.0`. Fixed scenes and the browser entry need no calendar dependency.
+**Upgrading to 0.2.0** — If your app imports `@nomadprogrammer/festive-scenes/india`, add `panchanga` directly with `npm install panchanga@^0.3.0`. Fixed scenes and the browser entry need no calendar dependency.
 
 ## React and Next.js
 

@@ -1,6 +1,6 @@
 # Framework examples
 
-Install with `npm install @nomadprogrammer/festive-scenes@0.2.1`. Import the stylesheet once in your app. React 18.2 and 19 use the main entry. Other frameworks use the browser entry, which includes Preact.
+Install with `npm install @nomadprogrammer/festive-scenes@0.2.0`. Import the stylesheet once in your app. React 18.2 and 19 use the main entry. Other frameworks use the browser entry, which includes Preact.
 
 If you use `@nomadprogrammer/festive-scenes/india`, also run `npm install panchanga@^0.3.0`. Fixed scenes and `/calendar` work without this peer.
 

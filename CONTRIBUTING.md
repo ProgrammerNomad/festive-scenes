@@ -33,4 +33,4 @@ For the React regression tests run `npm test` with NODE_ENV unset and again with
 
 ## Framework smoke tests
 
-From the repository root run npm pack. In test/frameworks run npm ci followed by npm install --no-save ../../nomadprogrammer-festive-scenes-0.2.1.tgz (adjust the filename for the version being tested). Run npm run build and npm test. Port 4569 must be available locally. The suite runs the packaged browser entry in five production builds, including SSR for Nuxt and SvelteKit. Set BROWSER_CHANNEL to msedge for installed Edge or install Playwright Chromium first.
+From the repository root run npm pack. In test/frameworks run npm ci followed by npm install --no-save ../../nomadprogrammer-festive-scenes-0.2.0.tgz (adjust the filename for the version being tested). Run npm run build and npm test. Port 4569 must be available locally. The suite runs the packaged browser entry in five production builds, including SSR for Nuxt and SvelteKit. Set BROWSER_CHANNEL to msedge for installed Edge or install Playwright Chromium first.

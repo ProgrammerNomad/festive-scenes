@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1
+## 0.2.0
 
 - `panchanga` is now an optional peer dependency used only by `/india`. Installing the package no longer pulls it in. Run `npm install panchanga@^0.3.0` if you import the yearly calculator.
 - Unknown IDs throw in development React builds. Production React and the standalone browser entry clear the scene and recover on the next valid update.
@@ -8,9 +8,6 @@
 - The built bundle imports `./calendar.js` relatively instead of resolving the package by its own name, which fixes Jest and older bundlers.
 - Removed `dist/browser.css`, a byte for byte duplicate of `index.css` that `exports` never exposed. Import `/styles.css` with any entry, including `/browser`.
 - Builds now clean only the package’s own `dist`, and the bundled `examples/browser.html` resolves its paths inside the published package.
-
-## 0.2.0
-
 - Added FestivalScenes, the optional FestivalPreview picker, and a browser module for Vue, Nuxt, Angular, Svelte, SvelteKit and plain JavaScript.
 - Added pointer and tap reactions with reduced motion support. Set interactive to false to disable reactions.
 - Added independent controls for the demo, full-page effects, theme and visibility. Existing FestivalFooter and FestivalEffects imports still work.
